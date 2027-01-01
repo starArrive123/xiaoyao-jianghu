@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h3OIO7X0Xq1lvx6tD5MzC5f046Y5dK8T8FvPvGMaXd4=' 'sha256-A3NNUD7Wfh4ZDhurgYolbZWZRpf/n3P7a5S5vySBEqo='; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; font-src blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102526"><meta name="referrer" content="no-referrer">
+<meta name="yc-build" content="7080a94193f5"><link rel="icon" href="data:,"><title>江湖逍遥游 · 云川卷</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100svh;background:#0b2021;color:#fff3ce;display:grid;place-items:center;font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","KaiTi",serif;padding:25px 16px;position:relative}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
+main{width:min(406px,100%);text-align:center;position:relative;isolation:isolate;background:linear-gradient(164deg,#143737f7,#081d21f7 56%,#112524fa);border:1px solid #dab67bb8;box-shadow:0 18px 75px #0014178a,0 0 0 5px #1225224f;padding:35px clamp(25px,7vw,45px) 24px;border-radius:3px}
+main::before{content:"";inset:7px;position:absolute;pointer-events:none;z-index:-1;border:1px solid #dab67b47;background:radial-gradient(ellipse at 50% -3%,#73977b22,transparent 50%)}
+.flour{display:flex;align-items:center;justify-content:center;gap:17px;font-size:14px;letter-spacing:.34em;text-indent:.34em;color:#dfc68f}
+.flour::before,.flour::after{content:"";height:1px;width:22%;background:linear-gradient(90deg,transparent,#cfb57a)}
+.flour::after{transform:rotate(180deg)}
+.badge{width:66px;height:66px;display:block;margin:0 auto 13px;color:#f5dcac}
+h1{font-size:clamp(31px,8.5vw,44px);font-weight:600;line-height:1.15;letter-spacing:.1em;text-indent:.1em;margin:14px 0 0;color:#ffe7b5;text-shadow:0 3px 15px #06191a}
+label{display:block;letter-spacing:.14em;color:#d4dfcf;margin:28px auto 10px;font-size:15px}
+.entry{display:flex;align-items:center;border:1px solid #baaf8766;border-radius:3px;background:#03151cc9;box-shadow:inset 0 2px 4px #061819}
+.entry:focus-within{border-color:#f1cb82;box-shadow:0 0 0 3px #e3bd631f}
+input,button{color:inherit;font:inherit;outline-offset:4px}input{min-width:0;flex:1;border:0;background:none;padding:15px 0 15px 15px;outline:none;font-family:ui-monospace,monospace;font-size:16px}
+input::placeholder{font:14px serif;letter-spacing:1px;color:#a2b3a8}
+button{cursor:pointer;touch-action:manipulation}
+#show{border:0;background:none;padding:11px 12px;color:#deca9f;line-height:0}
+#go{display:block;width:100%;border-radius:3px;border:1px solid #f9dd9a;background:linear-gradient(155deg,#f8e2b1,#e0b26f);color:#172627;padding:12px 0 12px .35em;font-weight:700;margin:14px auto 0;font-size:18px;letter-spacing:.35em;box-shadow:inset 0 0 0 3px #2e200f12,0 4px 10px #0002}
+#go:hover{filter:brightness(1.06)}#go:disabled{filter:grayscale(.5);cursor:progress}
+#note{font-size:13px;min-height:20px;line-height:1.6;margin:14px 0 0;color:#aec3b5}#note.error{color:#ffb99b}
+@media(max-height:535px){main{padding-block:17px 13px}.badge{display:none}h1{font-size:29px;margin-top:8px}label{margin-top:12px;font-size:13px}input{padding-block:11px}#go{padding-block:9px;font-size:16px;margin-top:12px}#note{margin-top:7px}body{padding-block:12px}}
+body{grid-template-columns:minmax(0,1fr)}main,form,.entry{min-width:0}.entry input{width:0}@media(max-width:345px){main{padding-inline:19px}h1{letter-spacing:.04em}.flour{font-size:13px}}body{background:radial-gradient(ellipse at 22% 33%,#ffe4b293 0%,transparent 34%),linear-gradient(175deg,#264e54,#598584 28%,#e7d3aa 58%,#44706e 80%,#193d41);overflow-x:hidden}
+body::before{background:radial-gradient(circle at 22% 30%,#fbe6b1 0 4.5vw,#fff7d839 4.6vw,transparent 11vw),repeating-linear-gradient(169deg,transparent 0 3px,#ffeec305 5px 6px)}
+body::after{background:linear-gradient(180deg,#031e291c,transparent 52%,#041e2788);box-shadow:inset 0 0 160px #001d2455}
+.jade{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.jade i{position:absolute;inset:0;background:linear-gradient(177deg,#163f46 8%,#5b8884 38%,#eee4c4c4 73%);clip-path:polygon(0 41%,5% 32%,9% 46%,11% 43%,13% 47%,16% 32%,17% 34%,20% 44%,23% 43%,25% 48%,30% 28%,34% 40%,39% 27%,44% 40%,62% 44%,64% 41%,68% 32%,69% 34%,73% 23%,74.5% 27%,77% 34%,79% 31%,81% 38%,85% 14%,86.5% 18%,88% 28%,91% 38%,92% 32%,94% 30%,96% 36%,100% 26%,100% 100%,0 100%)}
+.jade i:nth-child(1){opacity:.55;transform:scaleX(-1) translateY(3%) scale(1.1)}
+.jade i:nth-child(2){transform:translateY(15%);opacity:.7}
+.jade i:nth-child(3){transform:translateY(31%) scaleX(-1);background:linear-gradient(183deg,#11323b 15%,#2c5558 42%,#90a89b 70%)}
+.jade i:nth-child(4){transform:translateY(56%) scaleX(1.1);background:#12383d}
+.jade i:nth-child(5){inset:77% 0 0;clip-path:none;background:repeating-linear-gradient(177deg,transparent 0 7px,#efebc30a 7px 8px),linear-gradient(#b1bfaa50,#12383d 70%)}
+.keep{display:flex;align-items:center;gap:9px;margin:14px 0 0;text-align:left;font-size:14px;letter-spacing:.05em;cursor:pointer}.keep input{flex:none;width:17px;height:17px;accent-color:#e5c183;margin:0;padding:0;cursor:pointer}
+#note{font-size:12px;line-height:1.6;min-height:1.6em}#show{min-width:45px}
+@media (max-width:540px){.jade{left:-20%;right:-20%}body::before{background:radial-gradient(circle at 24% 14%,#fbe6b1 0 7vw,#fff7d839 7.2vw,transparent 18vw)}}
+</style></head><body><div class="jade" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+<svg aria-hidden="true" class="badge" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="48" cy="48" r="42" opacity=".5"/><circle cx="48" cy="48" r="38" opacity=".3"/>
+<path fill="#d7b067" stroke="none" d="M24 32a14 14 0 1 0 28 0a14 14 0 1 0-28 0"/>
+<path d="M9 60l16-12 8 5 21-23 8 14 7-7 19 22m-68 2 14-8m20-23-8 20 9-7 3 9m5-6 11 10m-59 9h41m-28 5h46m-31 5h14" stroke-width="1.9"/>
+<path d="M45 62l15-8 6 4 10 2m-13 0V45m-5 12l5-12 5 12M14 41h17m-10 4h21" stroke-width="1.5"/></svg>
+<div class="flour">云川卷</div><h1>江湖逍遥游</h1>
+<form id="gate" autocomplete="off">
+<label for="lock">访问口令</label>
+<div class="entry"><input type="password" required autocomplete="off" id="lock" placeholder="请输入口令" maxlength="128" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="note"><button id="show" type="button" aria-label="显示口令" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="cross" d="M3 3L21 21" display="none"/></svg></button></div>
+<label class="keep"><input id="trust" type="checkbox" checked>记住此设备</label><button disabled id="go" type="submit">入江湖</button>
+<p role="status" aria-live="polite" id="note">正在检查本机授权…</p>
+</form></main>
+<script>(()=>{'use strict';
+ const by=s=>document.getElementById(s),field=by('lock'),go=by('go'),say=by('note'),eye=by('show'),form=by('gate'),save=by('trust');
+ const bytes=t=>Uint8Array.from(atob(t),ch=>ch.charCodeAt(0)), enc=new TextEncoder(),txt=new TextDecoder(),salt=bytes('4a6I+Y3yLXaGw47U6HjqLQ=='),book=bytes('xgWx86HiwuCHFoVh0c8MTEZ9/EsMonFz2yHkTsC0AmEuIFgvmjsPvyEuArdkjq9XY0JxPEArV2B1O6o/Wc3/3ZMs5r7LoP4+fxCR9sv+pwfksWv3zYoOv0qY57/vRdKlXnxK0ag5pKV8BSCKMvmolwSV/QntrrGhOnQcS1sm9LjaP9b/4W86No8S+0M78jgH6oruLHL9ObUr7mtns0IyCBHxd6zuNNIyrkX68KfqH2Sq9ZtajWtg+a9SNHOu/yUi+84MEAgViY/qxgDYQuRauq+5vDghMtt9QVaVRJLfTl0OXyoVtyPEjkJKe2WLiFkWQ1pQC3UFC6VN9gM1HtNlO9Me17QKiX1Ri1TqEGx/QGMVYBhwajqlYQvt6kQkYhyrITVJMTCQP4VZSRSGLB6K8PRbGwgNTzcfCSKj8OsQGYeyM6G2rG84mXi+4rmQMW6E7m8QRelnzWQSoZPKKLGeIK2wTdmS/fvr4+/3hk9k96fhlgLdddI1m3njuYYOPOU6ojfXx6lqYI3i7kuCY3Nj8tMEjwMKqVwSeN+DjlUXBMh3y7/87v0feMkQfvkgu1CJYcUZ6BjDaJf81mZsB5B1tFCY2pqslI9Oecr1BQvf1wxMk0pq1l2nrY8RBEa7wgUSAEeCQSCeEM8YUcfhpHHXU+hNIZs='),scope='yc-vault-9',former='yun-chuan-img1',base=new URL('.',location.href);
+ if(!window.isSecureContext||!window.crypto?.subtle){say.textContent='请使用新版浏览器，通过 HTTPS 访问';say.className='error';go.disabled=true;return}
+ const web=crypto.subtle;
+ const open=(key,label,data)=>web.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:enc.encode('cloudbook/9/'+label)},key,data.subarray(12));
+ const derive=async pass=>{
+   const raw=enc.encode(pass.trim().toUpperCase().replace(/[-\s]/g,''));
+   const material=await web.importKey('raw',raw,'PBKDF2',false,['deriveKey']);raw.fill(0);
+   return web.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},material,{name:'AES-GCM',length:256},false,['decrypt'])
+ };
+ const bounded=(p,n)=>new Promise((ok,no)=>{let t=setTimeout(()=>no(Error('timeout')),n);p.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
+ let db,channel;
+ const request=(name,method='get',data)=>bounded(new Promise((ok,no)=>{
+   if(!db)return no(Error('storage'));
+   const tx=db.transaction('records',method==='get'?'readonly':'readwrite'),s=tx.objectStore('records');
+   const req=method==='put'?s.put(data,name):s[method](name);
+   tx.oncomplete=()=>ok(req.result);tx.onerror=tx.onabort=()=>no(Error('storage'))
+ }),7000);
+ const connect=async()=>{
+  try{
+   db=await bounded(new Promise((ok,no)=>{
+    const q=indexedDB.open(scope,1);
+    q.onupgradeneeded=()=>q.result.createObjectStore('records');
+    q.onblocked=q.onerror=()=>no(Error('storage'));q.onsuccess=()=>ok(q.result)
+   }),4500);
+   db.onversionchange=()=>{db.close();db=null}
+  }catch{}
+ };
+ let residue='',blocked=false;
+ async function cleanPrevious(){
+  try{
+   await bounded(new Promise((ok,no)=>{
+    const r=indexedDB.deleteDatabase(former);
+    r.onsuccess=()=>{residue='';blocked=false;ok()};
+    r.onblocked=()=>{blocked=true;residue='请关闭其他旧版游戏标签页后刷新，以清除旧图库。';ok()};
+    r.onerror=no
+   }),4500)
+  }catch{residue='未能清理旧图库，请允许使用本地存储后刷新。'}
+  if(scope==='yc-vault-9')try{
+   for(const name of await caches.keys()){
+    if(!/xiaoyao|yun[-_.]?chuan|xy[.-](pic|jianghu)/i.test(name))continue;
+    const cache=await caches.open(name);
+    for(const req of await cache.keys()){
+     const url=new URL(req.url);
+     if(url.origin===base.origin&&url.pathname.startsWith(base.pathname)&&/^(?:(?:art\/)?[a-z]+\d*\.webp|art-\w+\.js|river(?:-\d+\.bin|\.mp3)|yun\.woff|game\.js|style\.css|index\.html|yun-release\.json|)$/.test(url.pathname.slice(base.pathname.length)))await cache.delete(req)
+    }
+   }
+  }catch{}
+ }
+ const prepared=Promise.all([connect(),cleanPrevious()]);
+ const message=(msg,err=false)=>{say.className=err?'error':'';say.textContent=msg};
+ function ready(msg,err=false){
+  busy=false;go.disabled=false;go.textContent='入江湖';field.disabled=false;save.disabled=false;
+  if(!db){save.checked=false;save.disabled=true}
+  message(msg||(!db?'未能使用本地存储，仅本次解锁。':residue||'口令只在本机使用。公用设备请取消勾选。'),err)
+ }
+ eye.addEventListener('click',()=>{
+  let visible=field.type==='password';field.type=visible?'text':'password';
+  eye.setAttribute('aria-pressed',String(visible));eye.setAttribute('aria-label',visible?'隐藏口令':'显示口令');
+  by('cross').setAttribute('display',visible?'inline':'none');field.focus()
+ });
+ const file=async(key,id,rec)=>{
+   const [url,hash]=rec;
+   if(!/^yc9-[a-f0-9]{24}\.bin$/.test(url))throw Error('invalid path');
+   const label=id+'@'+hash;
+   try{
+    const prev=await request('sealed-'+id);
+    if(prev?.url===url)return await open(key,label,prev.data)
+   }catch{}
+   for(let i=0;i<3;i++){
+    const ac=new AbortController(),abort=setTimeout(()=>ac.abort(),i?24000:16000);
+    try{
+     const res=await fetch(new URL(url,base),{signal:ac.signal,cache:i?'reload':'no-store',credentials:'omit'});
+     if(!res.ok)throw Error('transfer');
+     const data=new Uint8Array(await res.arrayBuffer()),clear=await open(key,label,data);
+     await request('sealed-'+id,'put',{url,data}).catch(()=>{});return clear
+    }catch(e){if(i===2||navigator.onLine===false)throw e}finally{clearTimeout(abort)}
+   }
+ };
+ let busy=true,remembered=false,dead=false;
+ async function enter(key,shouldSave,auto=false){
+  let index;
+  try{index=JSON.parse(txt.decode(await open(key,'index',book)))}catch{
+   field.value='';field.type='password';eye.setAttribute('aria-label','显示口令');eye.setAttribute('aria-pressed','false');by('cross').setAttribute('display','none');
+   if(auto)await request('device','delete').catch(()=>{});
+   ready(auto?'本机授权已失效，请重新输入。':'口令不正确或页面不完整，请重试。',true);field.focus();return
+  }
+  remembered=auto;
+  if(!auto&&shouldSave&&db)try{
+   await request('device','put',key);
+   const readback=await request('device');
+   await open(readback,'index',book);
+   remembered=true
+  }catch{await request('device','delete').catch(()=>{})}
+  if(!auto&&!shouldSave)await request('device','delete').catch(()=>{});
+  let page,manifest;
+  try{
+   message('正在载入加密卷册…');
+   const [body,table]=await Promise.all([file(key,'core',index.core),file(key,'atlas',index.atlas)]);
+   manifest=JSON.parse(txt.decode(table));page=txt.decode(body);
+  }catch{
+   ready('卷册下载或校验失败，请检查网络后重试。',true);
+   if(remembered){field.required=false;go.textContent='重试';again=()=>enter(key,true,true)}
+   return
+  }
+  if(dead)return;
+  let track;
+  const audio=()=>track??=(file(key,'sound',index.sound).then(a=>URL.createObjectURL(new Blob([a],{type:'audio/mpeg'}))).catch(e=>{track=null;throw e}));
+  const lock=async()=>{
+    if(db){
+     try{await request('device','delete');if(await request('device'))throw Error()}catch{throw Error('未能取消授权，请检查存储权限。')}
+    }
+    try{channel?.postMessage('lock')}catch{}
+    location.reload()
+  };
+  const art=async(name,data)=>new Uint8Array(await open(key,'art/'+name+'@'+manifest.stamps[name],data));
+  const info=()=>[remembered?'此浏览器已授权':shouldSave?'授权未保存，仅本次解锁':'仅本次解锁',residue].filter(Boolean).join(' · ');
+  field.value='';
+  document.open();
+  window.cloud9=Object.freeze({version:index.version,manifest,art,audio,lock,info});
+  document.write(page);document.close();
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  try{
+   channel=new BroadcastChannel(scope);channel.onmessage=e=>{if(e.data==='lock'){dead=true;location.reload()}}
+  }catch{}
+  file(key,'font',index.font).then(async buf=>{
+   const font=new FontFace('yun',buf,{weight:'500 950',display:'swap'});await font.load();document.fonts.add(font)
+  }).catch(()=>{});
+ }
+ let again;
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(busy||(!field.value&&!again))return;
+  busy=true;go.disabled=true;field.disabled=true;save.disabled=true;go.textContent='开卷中';message('正在本机解锁…');
+  try{
+   if(!field.value&&again)return await again();
+   const job=derive(field.value);field.value='';await enter(await job,save.checked)
+  }catch{ready('当前浏览器无法解锁，请重试。',true)}
+ });
+ prepared.then(async()=>{
+  let current;
+  try{current=await request('device')}catch{}
+  if(!current)return ready();
+  go.textContent='开卷中';message('正在使用本机授权…');await enter(current,true,true)
+ }).catch(()=>ready('请重新输入口令。',true))
+})();
+</script></body></html>
