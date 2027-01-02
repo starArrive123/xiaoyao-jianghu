@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HGsoDszn2PFbuKdVhfr+RaIyARlI4kLhojy/gTqhk2g=' 'sha256-pCorqA7FHovbmk253wz35DLq4SXBzvCBzeAdvRnMMH8='; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; font-src blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XiTAEsFbJHu+bNvxEs/urL1RHznhnEnvzRHkMt244ZQ=' 'sha256-rFZyMxI21CpaCoze+RlDnAoOqJ6jp/P5M37DrtjdSk4='; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; font-src blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#102526"><meta name="referrer" content="no-referrer">
-<meta name="yc-build" content="c76f52151d4c"><link rel="icon" href="data:,"><title>江湖逍遥游 · 云川卷</title>
+<meta name="yc-build" content="92bb1373ba98"><link rel="icon" href="data:,"><title>江湖逍遥游 · 云川卷</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark}
@@ -52,10 +52,10 @@ body::after{background:linear-gradient(180deg,#031e291c,transparent 52%,#041e278
 <div class="entry"><input type="password" required autocomplete="off" id="lock" placeholder="请输入口令" maxlength="128" spellcheck="false" autocorrect="off" autocapitalize="off" aria-describedby="note"><button id="show" type="button" aria-label="显示口令" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="cross" d="M3 3L21 21" display="none"/></svg></button></div>
 <label class="keep"><input id="trust" type="checkbox" checked>记住此设备</label><button disabled id="go" type="submit">入江湖</button>
 <p role="status" aria-live="polite" id="note">正在检查本机授权…</p>
-</form></main>
+</form><small style="display:block;font-size:12px;color:#a1c4b7;margin-top:7px">分卷载入　·　进度自动保存</small></main>
 <script>(()=>{'use strict';
  const by=s=>document.getElementById(s),field=by('lock'),go=by('go'),say=by('note'),eye=by('show'),form=by('gate'),save=by('trust');
- const bytes=t=>Uint8Array.from(atob(t),ch=>ch.charCodeAt(0)), enc=new TextEncoder(),txt=new TextDecoder(),salt=bytes('4a6I+Y3yLXaGw47U6HjqLQ=='),book=bytes('bY4dLT2zTXX9lslXHBCVFeSQmES4MeCP3WuVe77WvjtJIFRlZSaiLDINaNaomSFWTO5G3EnL8JBHPBz2jm/arASENREOHa4lWtFx2NzAm0qPiYeWcov6tTE7CAfLtZhGSjwnAPWFqGGMtDowsXqk5XE/7aM3opknatqHs1F/UGx5Vg6A28JDLH58zkCoc1eB8l7+10bv0zHqc+BHym29htORcD7nq0xKofiySDMyA792KHigyYCKYoZs734neICQXeH+N8iBFTGo5DRGwPHB7y72HKRR3EJAb4ENegJTd6BMUsYJuKaPwihVwJ/MYFg/tVidU5OzWc67VMgg7kjia/sH9Q5ZnfFdJ/bYV7wIE8K9oeP8XO342yTxfQSQxQWYdOAe5eZwexD0pS+sm34+OQuw45trnKH564+4KhA6mvMNKlmvXynNNg1xUdeAthoi/A8M7RZzKr+YNDk2Lo697ZohxOScauV2XpiVs7U/77jhCkjvmC0Nqng9nMFfVYD8wCqK40HRaBmDo+1e6hhbMzJy6WpdihskSuVGrG644F67IktW3xbHUnOXJ2Mn229fAwIqHfDolkchyocJFl5kWZTrM1sWrIch1JvbdN2wWSHSv6jcAr3jaCK4ZQlSQ/NLLjOa5XGKL9nSqUadr5bRQng1MZM='),scope='yc-vault-9',former='yun-chuan-img1',base=new URL('.',location.href);
+ const bytes=t=>Uint8Array.from(atob(t),ch=>ch.charCodeAt(0)), enc=new TextEncoder(),txt=new TextDecoder(),salt=bytes('4a6I+Y3yLXaGw47U6HjqLQ=='),book=bytes('4eT72brkJMAfQ9BJRXxKLevdgw2JWdygjVq7wsLE+5yuLtmrmD4GFf4CjIVaed6wiKYP5DY87k4KUVIeLU3tIyA3N8iMoitWkkDzBj0Nvy2gyiK2JPACi+GnCm8A06eQt610dv57SKIgW3HEz4jJscRou2phsej+TiNEXWaXVQ/lqTQg4JNTiXBjTLNX8D98hCEdaMwViMfxLK45cF6hf8vM92o4J4NsAKTwogbWGnqjPisRNH08PGL4rNEWocaHV/SanKtn7e/vErgyRCw1XtEU5al/40smfqFdom3dMXmAOwXwiaZYEHkCeM3PYVDj5ezlP41yJZk5fjMqv+Dr1mEN689BhacnCerD0opbBgshSXJjery/AiNtDpBLtb5Bi6Mu92Y/meaq9SiEhvJNAFfAw5AFPyzDdxOgi/NGklvG+tcM7NuyD3FpE6C7xrTGswUsIMLyyVWxpyB3jr+ipx29zw6kC5DkCeqz9VHkkaauh8HBo6KQOWafwAcNtgs1Qqjek3urhDqOCwER11mbXijuMfiXrI+zNM911Mo2y4wrFd5FmNi7vic100hfy0pniOm+krKw2jirrD9ImDN9AdGDHvroATyNBZJHheHXCQXMqODDEg1ycq8Q4dTptj1U0BLlQIFlLheNTIBMzIDTD9OdxIjdDHU+Aq37x9qC56tmIoCFQtb8t8Nhmu9vcaWW/PEXC8pBbp7ltDP+0aBFg2l1pOhO7pSsJANSHvuNiVe2JkpqHqiuU8/26GKqF38k8oAZCuLmoc/xujcKZclBuJsh1xZjarxcrKzEoSJUTf+WcLNf8hn1rGId3+jO1jZmz5GOTEM='),scope='yc-vault-9',former='yun-chuan-img1',base=new URL('.',location.href);
  if(!window.isSecureContext||!window.crypto?.subtle){say.textContent='请使用新版浏览器，通过 HTTPS 访问';say.className='error';go.disabled=true;return}
  const web=crypto.subtle;
  const open=(key,label,data)=>web.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:enc.encode('cloudbook/9/'+label)},key,data.subarray(12));
@@ -103,7 +103,7 @@ body::after{background:linear-gradient(180deg,#031e291c,transparent 52%,#041e278
    }
   }catch{}
  }
- const prepared=Promise.all([connect(),cleanPrevious()]);
+ const prepared=connect();bounded(cleanPrevious(),5500).catch(()=>{});
  const message=(msg,err=false)=>{say.className=err?'error':'';say.textContent=msg};
  function ready(msg,err=false){
   busy=false;go.disabled=false;go.textContent='入江湖';field.disabled=false;save.disabled=false;
@@ -133,10 +133,82 @@ body::after{background:linear-gradient(180deg,#031e291c,transparent 52%,#041e278
     }catch(e){if(i===2||navigator.onLine===false)throw e}finally{clearTimeout(abort)}
    }
  };
+ const state17={core:'等候',atlas:'等候'},names17={core:'游戏',atlas:'目录'}
+ const show17=(id,text)=>{
+  state17[id]=text
+  message('游戏 '+state17.core+'　·　目录 '+state17.atlas)
+ }
+ function deadline17(ms){let cancel;const promise=new Promise((_,reject)=>{cancel=setTimeout(()=>reject(Error('timeout')),ms)});return {promise,done:()=>clearTimeout(cancel)}}
+ const bundle17=async(key,id,index)=>{
+  const [url,hash]=index[id],label=id+'@'+hash,info=index.fast17?.[id],name='sealed-'+id
+  const easy=typeof DecompressionStream==='function'&&typeof Response==='function'&&typeof Blob==='function'&&!!info
+  const decode=async(zipped,data)=>{
+   const raw=await bounded(open(key,zipped?'gzip/'+label:label,data),8000)
+   if(!zipped)return raw
+   const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
+   return bounded(new Response(stream).arrayBuffer(),7500)
+  }
+  const brief=()=>show17(id,'已就绪')
+  show17(id,'读缓存')
+  try{
+   const prev=await bounded(request(name),1700)
+   if(prev?.url===url&&(!prev.zip||easy)){
+    const bytes=await decode(prev.zip,prev.data);brief();return bytes
+   }
+  }catch{}
+  let issue='暂未收到数据'
+  for(let n=0;n<3;n++){
+   const zip=easy&&n<2,file=zip?info[0]:url,size=zip?info[1]:info?.[2],limit=deadline17(75000),ac=new AbortController()
+   const status=val=>show17(id,(n?'重试'+n+' · ':'')+val)
+   let done=0
+   const progress=()=>status(size&&done?Math.min(99,Math.floor(100*done/size))+'%':Math.ceil(done/1024)+' KB')
+   const work=async()=>{
+    if(!/^yc9-[a-f0-9]{24}\.bin$/.test(file))throw Error('path')
+    const u=new URL(file,base)
+    if(n)u.searchParams.set('retry',String(n))
+    const wait=n===0?7000:11000
+    status('连接中')
+    let res=await bounded(fetch(u,{signal:ac.signal,credentials:'omit',cache:n?'reload':'default'}),wait)
+    if(!res.ok)throw Error('HTTP '+res.status)
+    let data
+    if(res.body?.getReader){
+     const reader=res.body.getReader(),chunks=[]
+     for(;;){
+      let part=await bounded(reader.read(),wait)
+      if(part.done)break
+      chunks.push(part.value);done+=part.value.length;progress()
+     }
+     data=new Uint8Array(done);let j=0;for(let a of chunks){data.set(a,j);j+=a.length}
+    }else data=new Uint8Array(await bounded(res.arrayBuffer(),wait*2))
+    if(size&&data.byteLength!==size)throw Error('incomplete')
+    status('校验')
+    const clear=await decode(zip,data);if(ac.signal.aborted)throw Error('timeout')
+    brief()
+    request(name,'put',{url,zip,data}).catch(()=>{})
+    return clear
+   }
+   try{return await Promise.race([work(),limit.promise])}
+   catch(e){
+    issue=e.message==='timeout'?'接收超时':e.message==='incomplete'?'传输中断':e.message?.startsWith('HTTP ')?e.message:'下载或校验失败'
+    if(navigator.onLine===false){issue='网络已断开';break}
+   }finally{limit.done();ac.abort()}
+  }
+  show17(id,issue);throw Error(names17[id]+issue)
+ }
+ const pending17={}
+ async function launch17(key,index){
+  const task=id=>pending17[id]??=(bundle17(key,id,index).catch(e=>{delete pending17[id];throw e}))
+  const jobs=await Promise.allSettled([task('core'),task('atlas')])
+  const bad=jobs.filter(x=>x.status==='rejected')
+  if(bad.length)throw Error(bad.map(x=>x.reason.message).join('，'))
+  return jobs.map(x=>x.value)
+ }
+
+
  let busy=true,remembered=false,dead=false;
  async function enter(key,shouldSave,auto=false){
   let index;
-  try{index=JSON.parse(txt.decode(await open(key,'index',book)))}catch{
+  try{index=JSON.parse(txt.decode(await bounded(open(key,'index',book),10000)))}catch{
    field.value='';field.type='password';eye.setAttribute('aria-label','显示口令');eye.setAttribute('aria-pressed','false');by('cross').setAttribute('display','none');
    if(auto)await request('device','delete').catch(()=>{});
    ready(auto?'本机授权已失效，请重新输入。':'口令不正确或页面不完整，请重试。',true);field.focus();return
@@ -151,12 +223,12 @@ body::after{background:linear-gradient(180deg,#031e291c,transparent 52%,#041e278
   if(!auto&&!shouldSave)await request('device','delete').catch(()=>{});
   let page,manifest;
   try{
-   message('正在载入加密卷册…');
-   const [body,table]=await Promise.all([file(key,'core',index.core),file(key,'atlas',index.atlas)]);
+   go.textContent='正在载入';message('读取游戏和目录…');
+   const [body,table]=await launch17(key,index);
    manifest=JSON.parse(txt.decode(table));page=txt.decode(body);
-  }catch{
-   ready('卷册下载或校验失败，请检查网络后重试。',true);
-   if(remembered){field.required=false;go.textContent='重试';again=()=>enter(key,true,true)}
+  }catch(err){
+   ready((/^(游戏|目录)/.test(err.message)?err.message:'卷册校验失败')+'。点重试只补缺失分卷。',true);
+   field.required=false;go.textContent='重试';again=()=>enter(key,shouldSave,remembered);
    return
   }
   if(dead)return;
@@ -189,7 +261,7 @@ body::after{background:linear-gradient(180deg,#031e291c,transparent 52%,#041e278
   busy=true;go.disabled=true;field.disabled=true;save.disabled=true;go.textContent='开卷中';message('正在本机解锁…');
   try{
    if(!field.value&&again)return await again();
-   const job=derive(field.value);field.value='';await enter(await job,save.checked)
+   again=null;const job=derive(field.value);field.value='';await enter(await bounded(job,17000),save.checked)
   }catch{ready('当前浏览器无法解锁，请重试。',true)}
  });
  prepared.then(async()=>{
